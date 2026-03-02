@@ -1,0 +1,24 @@
+:root {
+  --primary-dark: #0b0f14;
+  --secondary-dark: #111827;
+  --accent: #f7931e; /* saffron */
+  --text-light: #ffffff;
+  --text-muted: #b0b0b0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #1a1a1a;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

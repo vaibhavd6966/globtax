@@ -1,0 +1,282 @@
+.hero {
+  background: #0b0f14;
+  padding: 200px 20px 140px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 50px;
+  color: white;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #b0b0b0;
+  font-size: 18px;
+}
+
+.hero-buttons {
+  margin-top: 40px;
+}
+
+.primary-btn {
+  background: #f7931e;
+  color: black;
+  padding: 14px 30px;
+  margin-right: 15px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.secondary-btn {
+  border: 1px solid #f7931e;
+  color: #f7931e;
+  padding: 14px 30px;
+  border-radius: 4px;
+}
+
+/* STATS */
+.stats {
+  background: #111827;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: #f7931e;
+  font-size: 40px;
+}
+
+.stat p {
+  color: white;
+}
+
+/* ABOUT */
+.home-about {
+  background: #0b0f14;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.home-about h2 {
+  color: #f7931e;
+  margin-bottom: 30px;
+}
+
+.home-about p {
+  color: #ddd;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* SERVICES */
+.home-services {
+  background: #111827;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.home-services h2 {
+  color: #f7931e;
+  margin-bottom: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: #0b0f14;
+  padding: 30px;
+  border-radius: 6px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border: 1px solid #f7931e;
+}
+
+.view-services-btn {
+  display: inline-block;
+  margin-top: 40px;
+  color: #f7931e;
+  font-weight: 600;
+}
+
+/* WHY */
+.why-home {
+  background: #0b0f14;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.why-home h2 {
+  color: #f7931e;
+  margin-bottom: 60px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.why-card {
+  background: #111827;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.why-card h3 {
+  color: #f7931e;
+  margin-bottom: 15px;
+}
+
+.why-card p {
+  color: #ddd;
+}
+
+/* CTA */
+.home-cta {
+  background: #111827;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.home-cta h2 {
+  color: white;
+  margin-bottom: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .services-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
+
+/* ===== INDUSTRIES ===== */
+.industries {
+  background: #0b0f14;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.industries h2 {
+  color: #f7931e;
+  margin-bottom: 70px;
+}
+
+.industries-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.industry-card {
+  position: relative;
+  height: 220px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+  background-size: cover;
+  background-position: center;
+}
+
+.industry-card h3 {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 0 10px;
+}
+
+.industry-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  transition: 0.3s ease;
+}
+
+.industry-card:hover {
+  transform: translateY(-5px);
+  border: 1px solid #f7931e;
+}
+
+.industry-card:hover .overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Background Images ===== */
+.it { background-image: url("/images/industries/it.jpg"); }
+.pharma { background-image: url("/images/industries/pharma.jpg"); }
+.engineering { background-image: url("/images/industries/engineering.jpg"); }
+.education { background-image: url("/images/industries/education.jpg"); }
+.banking { background-image: url("/images/industries/banking.jpg"); }
+.import { background-image: url("/images/industries/import.jpg"); }
+.ecommerce { background-image: url("/images/industries/ecommerce.jpg"); }
+.realestate { background-image: url("/images/industries/realestate.jpg"); }
+.marine { background-image: url("/images/industries/marine.jpg"); }
+.logistics { background-image: url("/images/industries/logistics.jpg"); }
+.automobile { background-image: url("/images/industries/automobile.jpg"); }
+.media { background-image: url("/images/industries/media.jpg"); }
+.manufacturing { background-image: url("/images/industries/manufacturing.jpg"); }
+.ngo { background-image: url("/images/industries/ngo.jpg"); }
+.chemical { background-image: url("/images/industries/chemical.jpg"); }
+.hni { background-image: url("/images/industries/hni.jpg"); }
+.nri { background-image: url("/images/industries/nri.jpg"); }
+.individual { background-image: url("/images/industries/individual.jpg"); }
+.self { background-image: url("/images/industries/self.jpg"); }
+.msme { background-image: url("/images/industries/msme.jpg"); }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .industries-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .industries-grid {
+    grid-template-columns: 1fr;
+  }
+}
