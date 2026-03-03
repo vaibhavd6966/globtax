@@ -5,22 +5,21 @@ import { motion } from "framer-motion";
 import "../../styles/navbar.css";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [mobileDropdown, setMobileDropdown] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const location = useLocation();
   const isHome = location.pathname === "/";
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const closeMenu = () => {
-    setIsOpen(false);
+    setMenuOpen(false);
     setMobileDropdown(false);
   };
 
+  // Scroll background change
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 80);
@@ -32,8 +31,8 @@ const Navbar = () => {
 
   // Prevent body scroll when mobile menu open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "auto";
-  }, [isOpen]);
+    document.body.style.overflow = menuOpen ? "hidden" : "auto";
+  }, [menuOpen]);
 
   return (
     <motion.header
@@ -45,18 +44,18 @@ const Navbar = () => {
       transition={{ duration: 0.6 }}
     >
       <div className="navbar-container">
-        <div className="logo">
-          <Link to="/">CA Firm</Link>
-        </div>
 
-        <nav className={`nav-menu ${isOpen ? "active" : ""}`}>
-          <NavLink to="/" onClick={closeMenu}>
-            Home
-          </NavLink>
+        {/* Logo */}
+        <Link to="/" className="logo" onClick={closeMenu}>
+          <img src="/images/logo.png" alt="Globtax Accounting LLP" />
+        </Link>
 
-          <NavLink to="/about" onClick={closeMenu}>
-            About
-          </NavLink>
+        {/* Navigation */}
+        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+
+          <NavLink to="/about" onClick={closeMenu}>About</NavLink>
 
           {/* Services Dropdown */}
           <div className="dropdown">
@@ -75,45 +74,37 @@ const Navbar = () => {
                 mobileDropdown ? "mobile-show" : ""
               }`}
             >
-              <NavLink to="/services/taxation" onClick={closeMenu}>
-                Taxation
+              <NavLink to="/services" onClick={closeMenu}>
+                All Services
               </NavLink>
-              <NavLink to="/services/gst" onClick={closeMenu}>
-                GST Filing
-              </NavLink>
-              <NavLink to="/services/audit" onClick={closeMenu}>
-                Audit & Assurance
-              </NavLink>
-              <NavLink to="/services/registration" onClick={closeMenu}>
+              <NavLink to="/services#registration" onClick={closeMenu}>
                 Company Registration
+              </NavLink>
+              <NavLink to="/services#gst" onClick={closeMenu}>
+                GST Advisory
+              </NavLink>
+              <NavLink to="/services#tax" onClick={closeMenu}>
+                Income Tax
+              </NavLink>
+              <NavLink to="/services#accounting" onClick={closeMenu}>
+                Accounting
               </NavLink>
             </div>
           </div>
 
-          <NavLink to="/clients" onClick={closeMenu}>
-            Clients
-          </NavLink>
+          <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
 
-          <NavLink to="/blog" onClick={closeMenu}>
-            Blog
-          </NavLink>
+          <Link to="/contact" className="cta-btn" onClick={closeMenu}>
+            Get Consultation
+          </Link>
 
-          <NavLink to="/contact" onClick={closeMenu}>
-            Contact
-          </NavLink>
-
-          <NavLink
-            to="/appointment"
-            className="cta-btn"
-            onClick={closeMenu}
-          >
-            Book Consultation
-          </NavLink>
         </nav>
 
+        {/* Mobile Menu Icon */}
         <div className="menu-icon" onClick={toggleMenu}>
-          {isOpen ? <FaTimes /> : <FaBars />}
+          {menuOpen ? <FaTimes /> : <FaBars />}
         </div>
+
       </div>
     </motion.header>
   );

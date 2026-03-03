@@ -2,6 +2,7 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import "../styles/home.css";
 import { Link } from "react-router-dom";
+import Contact from "./Contact";
 
 const Home = () => {
   return (
@@ -192,6 +193,8 @@ const Home = () => {
     </div>
   </div>
 </section>
+
+
       {/* WHY CHOOSE US */}
       <section className="why-home">
         <div className="container">
@@ -220,7 +223,52 @@ const Home = () => {
           </div>
         </div>
       </section>
+{/* REVIEWS SECTION */}
+<section className="reviews">
+  <div className="reviews-overlay"></div>
 
+  <div className="container reviews-content">
+    <p className="review-subtitle">REVIEWS</p>
+    <h2>What Our Clients Say</h2>
+
+    <div className="reviews-grid">
+
+      <div className="review-card">
+        <div className="review-avatar"></div>
+        <p>
+          Globtax Accounting LLP has been a game-changer for our business.
+          Their proactive compliance management and financial guidance have
+          streamlined our operations and improved decision-making.
+        </p>
+        <h4>Pradeep D.</h4>
+        <span>Director – Maritime Services Pvt Ltd</span>
+      </div>
+
+      <div className="review-card">
+        <div className="review-avatar"></div>
+        <p>
+          We have worked with Globtax for several years. Their GST advisory
+          and regulatory compliance support is highly professional, timely,
+          and accurate. A trusted partner for our corporate needs.
+        </p>
+        <h4>Pratap D.</h4>
+        <span>Director – Utilities Private Limited</span>
+      </div>
+
+      <div className="review-card">
+        <div className="review-avatar"></div>
+        <p>
+          Their expertise in taxation and financial planning has helped us
+          navigate complex compliance matters with confidence. Reliable,
+          knowledgeable, and always available for support.
+        </p>
+        <h4>Prachi P.</h4>
+        <span>Director – Web Services Pvt Ltd</span>
+      </div>
+
+    </div>
+  </div>
+</section>
       {/* FINAL CTA */}
       <section className="home-cta">
         <h2>Let’s Simplify Your Compliance & Financial Growth</h2>
@@ -228,7 +276,7 @@ const Home = () => {
           Contact Us Today
         </Link>
       </section>
-
+      <Contact/>
       <Footer />
     </>
   );
